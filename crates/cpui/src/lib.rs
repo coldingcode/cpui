@@ -205,5 +205,5 @@ pub use ui::{
     TextInput, TextRun, Toast, ToastPosition, Toggle, ToggleGroup, ToggleGroupUi, ToggleItem, Tone,
     Tree, TreeItem, TreeUi, Ui, Widget,
 };
-pub use window::{Attention, TitleBarInsets, Window};
 pub use ui::{EditAnchor, SelectionEdit};
+pub use window::{Attention, TitleBarInsets, Window};
