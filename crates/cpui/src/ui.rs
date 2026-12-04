@@ -195,6 +195,8 @@ pub(crate) struct TextSpec {
     line_height: Option<f32>,
     align: Align,
     width: Sizing,
+    /// A line under each line's text, like gpui's `underline`.
+    underline: bool,
 }
 
 /// The handle used to build an interface.
@@ -1469,6 +1471,7 @@ impl<'a> Ui<'a> {
             line_height: None,
             align: Align::Start,
             width: Sizing::Fit,
+            underline: false,
         })
     }
 
@@ -1510,6 +1513,7 @@ impl<'a> Ui<'a> {
             lines: 0..0,
             ellipsis: false,
             metrics,
+            underline: spec.underline,
             align: spec.align,
             selection: 0..0,
         });

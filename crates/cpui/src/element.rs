@@ -25,6 +25,8 @@ pub(crate) enum Content {
         /// Its last line ends with an ellipsis.
         ellipsis: bool,
         metrics: LineBox,
+        /// A line under each line's text, like gpui's `underline`.
+        underline: bool,
         align: Align,
         /// Selected bytes of `text`; empty without a selection.
         selection: Range<u32>,

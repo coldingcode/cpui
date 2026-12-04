@@ -140,6 +140,7 @@ fn paint_node<A: App>(ctx: &Context, frame: &mut Frame<'_>, app: &mut A, i: usiz
             lines,
             ellipsis,
             metrics,
+            underline,
             align,
             selection,
             ..
@@ -188,6 +189,10 @@ fn paint_node<A: App>(ctx: &Context, frame: &mut Frame<'_>, app: &mut A, i: usiz
                 };
                 highlight(frame, (a, s), dir, x + lead, top);
                 let end = frame.text_line(face, (x + lead, baseline), s, dir, *color, clip);
+                if *underline && end > x + lead {
+                    let line_rect = Rect::new(x + lead, baseline + 2.0, end - x - lead, 1.0);
+                    frame.rect_clipped(line_rect, 0.0, *color, clip);
+                }
                 if ends && !dir.is_rtl() {
                     frame.text(face, (end, baseline), ell, *color, clip);
                 }

@@ -64,6 +64,7 @@ impl<'a> Ui<'a> {
             line_height: None,
             align: Align::Start,
             width: Sizing::Fit,
+            underline: false,
         };
         let text = Text {
             id,
@@ -424,6 +425,21 @@ impl Element<'_, '_, Text> {
     /// ```
     pub fn truncate(self) -> Self {
         self.with(|t| t.spec.wrap = false)
+    }
+
+    /// Underlines this text: a line under each line's text, in its color, like gpui's
+    /// `underline`, for links that underline on hover.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # cpui::doctest::show(move |ui| {
+    /// let link = ui.text("Open the topic").underline(true);
+    /// drop(link);
+    /// # });
+    /// ```
+    pub fn underline(self, underline: bool) -> Self {
+        self.with(|t| t.spec.underline = underline)
     }
 
     /// Wraps to at most `lines` lines, the last ending with an ellipsis when the text goes on. The
