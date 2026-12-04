@@ -6,6 +6,8 @@ All notable changes to CPUI are recorded here. The format follows [Keep a Change
 
 ### Added
 
+- `Ui::input_mut` gives a frame mutable access to its input, so a feature can take keys before the widget below handles them. Text inputs keep an undo and redo history; `TextInput::edit_slot` applies a `SelectionEdit` at the caret, `.report_caret()`, `.report_edit_anchor()` and `.report_scroll()` report the caret (`EditAnchor`), the selection and the visible range, and `.scrollbar()` shows a draggable scrollbar in multiline inputs.
+- `Text::underline` draws a line under text, and `TextInput::unframed` draws an input without its own frame for containers that draw it.
 - `Ui::scroll_metrics` returns the `ScrollMetrics` of a scroll area or list (offset, viewport, extent and rectangle), `Ui::scroll_offset` reads its distance scrolled, and `Ui::scroll_to` scrolls it to a pixel offset. `.on_scroll()` on a container takes the wheel over its area, so an overlay can pan without scrolling the page behind it.
 - `Response::dragging`, `Response::drag_start` and `Response::drag_delta` report a pointer held on a widget and moved, for image viewers, timeline sliders and other dragged surfaces.
 - `Ui::passive` declares decorations that take no pointer hits, so icons and painted glyphs inside a clickable row no longer steal its clicks.
